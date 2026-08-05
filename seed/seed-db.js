@@ -13,7 +13,10 @@ async function insertUsersFromFile(filePath, batchSize = 1000) {
       const trimmed = line.trim();
       if (!trimmed) continue;
 
-      batch.push(JSON.parse(trimmed));
+      const userParsedJSON = JSON.parse(trimmed);
+      userParsedJSON.name = userParsedJSON.name.toUpperCase();
+
+      batch.push(userParsedJSON);
       if (batch.length >= batchSize) {
         try {
           await User.bulkCreate(batch);

@@ -35,7 +35,7 @@ async function* ndjsonLines(userNumber) {
 
 async function seedUsersToNdjson(outputPath = "users-streams.ndjson") {
   await pipeline(
-    Readable.from(ndjsonLines(1_000_000), { encoding: "utf8" }),
+    Readable.from(ndjsonLines(10_000), { encoding: "utf8" }),
     createWriteStream(outputPath, { encoding: "utf8" }),
   );
 }
